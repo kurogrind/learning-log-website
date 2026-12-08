@@ -1,0 +1,23 @@
+{% extends "learning_logs/base.html" %}
+{% load bootstrap3 %}
+
+{% block header %}
+  <h2>Добавить новую запись</h2>
+{% endblock header %}
+
+{% block content %}
+  <!-- Красивая плашка с названием темы -->
+  <div class="alert alert-info">
+    <p>Тема: <a href="{% url 'learning_logs:topic' topic.id %}" class="alert-link">{{ topic }}</a></p>
+  </div>
+
+  <form action="{% url 'learning_logs:new_entry' topic.id %}" method="post" class="form">
+    {% csrf_token %}
+    
+    <!-- Красивая форма -->
+    {% bootstrap_form form %}
+    
+    <!-- Кнопка -->
+    <button name="submit" class="btn btn-primary">Добавить запись</button>
+  </form>
+{% endblock content %}

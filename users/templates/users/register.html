@@ -1,0 +1,27 @@
+{% extends "learning_logs/base.html" %}
+{% load bootstrap3 %}
+
+{% block header %}
+  <h2>Регистрация</h2>
+{% endblock header %}
+
+{% block content %}
+  <!-- Используем класс панели для красивого обрамления (опционально, но выглядит круто) -->
+  <div class="panel panel-default">
+    <div class="panel-body">
+      
+      <form method="post" action="{% url 'users:register' %}" class="form">
+        {% csrf_token %}
+        
+        <!-- Вместо form.as_p используем тег пакета -->
+        {% bootstrap_form form %}
+        
+        <!-- Кнопка с классом из BS3 -->
+        <button name="submit" class="btn btn-primary">Зарегистрироваться</button>
+        
+        <input type="hidden" name="next" value="{% url 'learning_logs:index' %}" />
+      </form>
+      
+    </div>
+  </div>
+{% endblock content %}
